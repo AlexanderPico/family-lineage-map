@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Family lineage</title>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="gate" hidden><form id="gateform"><h2>Family lineage</h2><p>This page is for family. Enter the family password.</p><input id="gatepw" type="password" autocomplete="current-password" autofocus placeholder="Password"> <button>Open</button><p id="gatemsg" class="muted"></p></form></div>
+<header>
+  <h1>Family lineage</h1>
+  <nav id="tabs">
+    <button data-tab="map" class="on">Map</button><button data-tab="timeline">Timeline</button>
+    <button data-tab="people">People</button><button data-tab="gaps">Gaps</button><button data-tab="about">About</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-map" class="tab on">
+    <div id="controls">
+      <label class="chip paternal"><input type="checkbox" id="f-paternal" checked> Father's side</label>
+      <label class="chip maternal"><input type="checkbox" id="f-maternal" checked> Mother's side</label>
+      <label class="chip wider"><input type="checkbox" id="f-wider" checked> Wider family</label>
+      <label class="chip"><input type="checkbox" id="f-lines" checked> Birthplace lines</label>
+      <label class="chip"><input type="checkbox" id="f-approx" checked> Approximate places</label>
+      <span id="focusbox" hidden>Showing ancestors of <b id="focusname"></b> <button id="clearfocus">show everyone</button></span>
+    </div>
+    <div id="map"></div>
+    <div id="timebar">
+      <button id="play">▶ Play</button>
+      <input type="range" id="year" step="1">
+      <b id="yearlabel"></b> <span id="count"></span>
+    </div>
+    <div id="legend">Filled dot = birth, ring = death, diamond = marriage. Faded dots mean only the state or country is known.</div>
+  </section>
+  <section id="tab-timeline" class="tab"><div id="tl-controls"></div><div id="timeline"></div></section>
+  <section id="tab-people" class="tab"><div id="peoplewrap"><div id="peoplelist"><input id="search" placeholder="Search by name…"><ul id="plist"></ul></div><div id="person"><p class="muted">Choose a person.</p></div></div></section>
+  <section id="tab-gaps" class="tab"><div id="gaps"></div></section>
+  <section id="tab-about" class="tab"><div id="about"></div></section>
+</main>
+<script src="vendor/leaflet.js"></script><script src="app.js"></script>
+</body></html>
